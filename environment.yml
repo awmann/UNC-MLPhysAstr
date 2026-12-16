@@ -1,0 +1,53 @@
+# PHYS 448 / ASTR 448, Spring 2027: class Python environment
+#
+# Create it once with:
+#     conda env create -f environment.yml
+# Update it later (after this file changes) with:
+#     conda env update -f environment.yml --prune
+#
+# Core scientific packages come from conda-forge. PyTorch, Keras, and
+# KerasTuner come from pip because PyPI has PyTorch wheels for Python 3.13
+# on Apple Silicon Macs (macOS 14+) and Windows. Intel Macs are NOT supported
+# by current PyTorch; see SETUP.md.
+
+name: phys448
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+
+  # notebooks
+  - ipykernel
+  - nbformat
+
+  # numerics, data, plotting
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+
+  # machine learning
+  - scikit-learn
+  - xgboost
+  - mlxtend
+
+  # domain and image tools
+  - astropy
+  - scikit-image
+
+  # decision-tree drawing (used in Studios 2-3 and HW1)
+  - graphviz
+  - pydotplus
+
+  # deep learning (used from the neural network studios onward)
+  - six   # keras-tuner imports it but does not declare it
+
+  - pip:
+      - torch
+      - keras
+      - keras-tuner
+
+# Make Keras use PyTorch by default (otherwise it looks for TensorFlow).
+variables:
+  KERAS_BACKEND: torch
